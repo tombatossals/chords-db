@@ -27,6 +27,39 @@ describe('Guitar Chords', () => {
     });
   });
 
+  it('Registers E7/B voicings with B in the bass', () => {
+    expect(guitar.suffixes).toContain('7/B');
+    const chord = guitar.chords.E.find(({ suffix }) => suffix === '7/B');
+    expect(chord).toBeDefined();
+    expect(
+      chord.positions.map(({ frets }) =>
+        chord2midi(processString(frets), guitar.tunings.standard)
+      )
+    ).toEqual([
+      [47, 50, 56, 59, 64],
+      [47, 50, 56, 62, 64],
+      [47, 52, 56, 62, 64],
+    ]);
+  });
+
+  it.each([
+    ['D', '6add11', 2, [2, 6, 7, 9, 11]],
+    ['C', 'add9/B', 11, [0, 2, 4, 7, 11]],
+    ['D', '7/F#', 6, [0, 2, 6, 9]],
+    ['G', 'add9', 7, [2, 7, 9, 11]],
+  ])('Registers %s%s with the correct bass and notes', (key, suffix, bass, notes) => {
+    expect(guitar.suffixes).toContain(suffix);
+    const chord = guitar.chords[key].find((entry) => entry.suffix === suffix);
+    expect(chord).toBeDefined();
+    expect(chord.positions.length).toBeGreaterThan(0);
+    for (const { frets } of chord.positions) {
+      const midi = chord2midi(processString(frets), guitar.tunings.standard);
+      expect(Math.min(...midi) % 12).toBe(bass);
+      expect([...new Set(midi.map((pitch) => pitch % 12))].sort((a, b) => a - b))
+        .toEqual(notes);
+    }
+  });
+
   Object.keys(guitar.chords).map((key) =>
     describe(`Key ${key.replace('sharp', '#')}`, () => {
       const chords = guitar.chords[key];

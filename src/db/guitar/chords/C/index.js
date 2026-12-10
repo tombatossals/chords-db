@@ -42,6 +42,7 @@ import mmaj7b5 from './mmaj7b5';
 import mmaj9 from './mmaj9';
 import mmaj11 from './mmaj11';
 import add9 from './add9';
+import add9_B from './add9_B';
 import add11 from './add11';
 import madd9 from './madd9';
 import m9_Bb from './m9_Bb';
@@ -115,6 +116,7 @@ export default [
   mmaj9,
   mmaj11,
   add9,
+  add9_B,
   add11,
   madd9,
   m9_Bb,
