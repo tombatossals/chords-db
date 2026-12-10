@@ -7,7 +7,7 @@ export default {
       fingers: '200103',
     },
     {
-      frets: 'xx3214',
+      frets: 'xx5435',
       fingers: '003214',
     },
     {
