@@ -53,3 +53,9 @@ with a utility able to parse this information.
 You can take a look of the current state of the database with this SVG rendering tool:
 
 [![chords-db](https://raw.githubusercontent.com/tombatossals/react-chords/webpage/src/images/react-chords.png)](https://tombatossals.github.io/react-chords)
+
+## Drop D guitar
+
+`lib/guitar-drop-d.json` contains 130 chord names and 466 positions for D2 A2 D3 G3 B3 E4, from low to high. It uses the same fields and fret notation as the standard guitar catalog.
+
+The voicings were generated with [Octavian 3.2.0](https://github.com/stevekinney/octavian) and selected for playability. The catalog includes familiar [Drop D fingerings](https://www.celticguitarmusic.com/tb_dropped_d_chords.htm) and retains barres that the fret-number format can represent. The [Octavian license](src/db/guitar-drop-d/LICENSE-Octavian.txt) is included.
